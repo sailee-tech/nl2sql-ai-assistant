@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Your Database</title>
+<style>:root{color-scheme:light dark}body{font:15px system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}
+input{width:75%;padding:8px}button{padding:8px 16px}pre{border:1px solid #8886;border-radius:8px;padding:10px;white-space:pre-wrap}
+table{border-collapse:collapse}td,th{border:1px solid #8886;padding:4px 12px;text-align:left}</style>
+<h1>Ask Your Database</h1><p>Synthetic retail bank data. Generated SQL is validated before it runs.</p>
+<input id="q" value="Who are the top 5 customers by balance?"> <button id="go">Ask</button>
+<p><label><input type="checkbox" id="follow" style="width:auto"> Follow-up to previous question</label></p>
+<pre id="sql">SQL appears here.</pre><p id="msg"></p><table id="t"></table>
+<script>
+const $=i=>document.getElementById(i);
+let turns=[];
+function row(cells,tag){const tr=document.createElement("tr");for(const c of cells){const e=document.createElement(tag);e.textContent=c;tr.append(e)}return tr}
+$("go").onclick=async()=>{
+  $("t").replaceChildren();$("msg").textContent="Working...";$("sql").textContent="";
+  const r=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:$("q").value,history:$("follow").checked?turns.slice(-3):[],candidates:3})});
+  const d=await r.json();
+  if(!r.ok){$("msg").textContent=typeof d.detail==="string"?d.detail:"Invalid request";return}
+  if(d.status==="ok")turns.push({question:$("q").value,sql:d.sql});
+  $("sql").textContent=d.sql||"No SQL generated.";
+  $("msg").textContent=d.status==="ok"?d.rows.length+" rows"+(d.truncated?" (truncated)":"")+" | agreement "+d.agreement*100+"% | tables: "+d.tables_considered.join(", "):d.status+": "+(d.reason||"try another question");
+  if(d.status==="ok"){$("t").append(row(d.columns,"th"),...d.rows.map(x=>row(x,"td")))}
+};
+</script></html>

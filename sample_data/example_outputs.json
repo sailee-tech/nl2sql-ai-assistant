@@ -1,0 +1,136 @@
+[
+  {
+    "question": "how many customers are there in each city",
+    "sql": "SELECT city, COUNT(*) AS customers FROM customers GROUP BY city ORDER BY customers DESC",
+    "columns": [
+      "city",
+      "customers"
+    ],
+    "rows": [
+      [
+        "Bengaluru",
+        27
+      ],
+      [
+        "Pune",
+        25
+      ],
+      [
+        "Delhi",
+        17
+      ],
+      [
+        "Nashik",
+        16
+      ],
+      [
+        "Mumbai",
+        15
+      ]
+    ]
+  },
+  {
+    "question": "what is the total balance by account type",
+    "sql": "SELECT account_type, ROUND(SUM(balance), 2) AS total_balance FROM accounts GROUP BY account_type",
+    "columns": [
+      "account_type",
+      "total_balance"
+    ],
+    "rows": [
+      [
+        "CURRENT",
+        18070157.27
+      ],
+      [
+        "SAVINGS",
+        20045089.91
+      ]
+    ]
+  },
+  {
+    "question": "who are the top 5 customers by balance",
+    "sql": "SELECT c.name, ROUND(SUM(a.balance), 2) AS balance FROM customers c JOIN accounts a USING (customer_id) GROUP BY c.customer_id ORDER BY balance DESC LIMIT 5",
+    "columns": [
+      "name",
+      "balance"
+    ],
+    "rows": [
+      [
+        "Customer 065",
+        1569921.62
+      ],
+      [
+        "Customer 018",
+        1387906.27
+      ],
+      [
+        "Customer 036",
+        1303061.9
+      ],
+      [
+        "Customer 019",
+        1156782.03
+      ],
+      [
+        "Customer 058",
+        985017.81
+      ]
+    ]
+  },
+  {
+    "question": "what is the total transaction amount by channel",
+    "sql": "SELECT channel, ROUND(SUM(amount), 2) AS total FROM transactions GROUP BY channel ORDER BY total DESC",
+    "columns": [
+      "channel",
+      "total"
+    ],
+    "rows": [
+      [
+        "NEFT",
+        19803933.3
+      ],
+      [
+        "CARD",
+        19339457.11
+      ],
+      [
+        "ATM",
+        17850894.36
+      ],
+      [
+        "UPI",
+        17773159.94
+      ]
+    ]
+  },
+  {
+    "question": "show the monthly number of transactions",
+    "sql": "SELECT strftime('%Y-%m', txn_date) AS month, COUNT(*) AS txns FROM transactions GROUP BY month ORDER BY month",
+    "columns": [
+      "month",
+      "txns"
+    ],
+    "rows": [
+      [
+        "2026-01",
+        538
+      ],
+      [
+        "2026-02",
+        432
+      ],
+      [
+        "2026-03",
+        545
+      ],
+      [
+        "2026-04",
+        519
+      ],
+      [
+        "2026-05",
+        504
+      ]
+    ]
+  }
+]

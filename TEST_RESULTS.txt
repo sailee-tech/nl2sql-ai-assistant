@@ -1,0 +1,32 @@
+Run on 31 December 2026, Python 3.12
+
+$ pytest -v
+tests/test_advanced.py::test_schema_linking_adds_join_bridge PASSED      [  3%]
+tests/test_advanced.py::test_glossary_and_history_reach_the_prompt PASSED [  7%]
+tests/test_advanced.py::test_majority_result_wins PASSED                 [ 11%]
+tests/test_advanced.py::test_audit_log_has_no_rows PASSED                [ 15%]
+tests/test_app.py::test_safe_queries_run[SELECT city, COUNT(*) AS customers FROM customers GROUP BY city ORDER BY customers DESC] PASSED [ 19%]
+tests/test_app.py::test_safe_queries_run[SELECT account_type, ROUND(SUM(balance), 2) AS total_balance FROM accounts GROUP BY account_type] PASSED [ 23%]
+tests/test_app.py::test_safe_queries_run[sql2] PASSED                    [ 26%]
+tests/test_app.py::test_safe_queries_run[sql3] PASSED                    [ 30%]
+tests/test_app.py::test_safe_queries_run[sql4] PASSED                    [ 34%]
+tests/test_app.py::test_safe_queries_run[WITH x AS (SELECT city FROM customers) SELECT city, COUNT(*) FROM x GROUP BY city] PASSED [ 38%]
+tests/test_app.py::test_safe_queries_run[SELECT COUNT(*) FROM accounts] PASSED [ 42%]
+tests/test_app.py::test_attacks_are_rejected[DELETE FROM customers] PASSED [ 46%]
+tests/test_app.py::test_attacks_are_rejected[DROP TABLE accounts] PASSED [ 50%]
+tests/test_app.py::test_attacks_are_rejected[UPDATE accounts SET balance=0] PASSED [ 53%]
+tests/test_app.py::test_attacks_are_rejected[SELECT 1; DROP TABLE accounts] PASSED [ 57%]
+tests/test_app.py::test_attacks_are_rejected[PRAGMA table_info(customers)] PASSED [ 61%]
+tests/test_app.py::test_attacks_are_rejected[ATTACH 'x.db' AS x] PASSED  [ 65%]
+tests/test_app.py::test_attacks_are_rejected[SELECT email FROM customers] PASSED [ 69%]
+tests/test_app.py::test_attacks_are_rejected[SELECT * FROM customers] PASSED [ 73%]
+tests/test_app.py::test_attacks_are_rejected[SELECT name FROM sqlite_master] PASSED [ 76%]
+tests/test_app.py::test_attacks_are_rejected[SELECT load_extension('x')] PASSED [ 80%]
+tests/test_app.py::test_attacks_are_rejected[SELECT randomblob(100000000)] PASSED [ 84%]
+tests/test_app.py::test_attacks_are_rejected[WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM r) SELECT SUM(n) FROM r] PASSED [ 88%]
+tests/test_app.py::test_repairs_a_bad_column_once PASSED                 [ 92%]
+tests/test_app.py::test_row_limit PASSED                                 [ 96%]
+tests/test_app.py::test_api PASSED                                       [100%]
+============================== 26 passed in 0.26s ==============================
+
+Not run: Docker build, GitHub Actions, real LLM or public dataset.
